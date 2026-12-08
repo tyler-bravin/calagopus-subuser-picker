@@ -62,7 +62,7 @@ In both cases the server's owner, its current subusers and the caller are left o
 
 To build the zip yourself, zip the **contents** of this repository (not the folder):
 ```powershell
-tar -a -c -f dev_tylerbravin_subuserpicker.c7s.zip Metadata.toml backend frontend
+tar.exe -a -c -f dev_tylerbravin_subuserpicker.c7s.zip --exclude node_modules Metadata.toml backend frontend
 ```
 
 ---
