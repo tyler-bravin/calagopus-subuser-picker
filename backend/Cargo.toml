@@ -1,0 +1,17 @@
+[package]
+name = "dev_tylerbravin_subuserpicker"
+description = "Pick an existing account when adding a subuser, instead of typing their email."
+authors = ["Tyler Bravin"]
+license = "MIT"
+version = "1.0.0"
+edition = { workspace = true }
+
+[dependencies]
+shared = { workspace = true }
+async-trait = { workspace = true }
+axum = { workspace = true }
+serde = { workspace = true }
+sqlx = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+uuid = { workspace = true }
