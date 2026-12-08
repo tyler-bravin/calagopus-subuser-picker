@@ -12,7 +12,8 @@ import { useGlobalStore } from '@/stores/global.ts';
 import { useServerStore } from '@/stores/server.ts';
 import SubuserPickerModal from './SubuserPickerModal.tsx';
 
-export default function PickerCreateButton() {
+/** `firstSubuser` uses the empty state's wording ("Create Subuser") instead of "Create". */
+export default function PickerCreateButton({ firstSubuser = false }: { firstSubuser?: boolean }) {
   const { t } = useTranslations();
   const server = useServerStore((state) => state.server);
   const maxSubuserCount = useGlobalStore((state) => state.settings.server.maxSubuserCount);
@@ -38,7 +39,7 @@ export default function PickerCreateButton() {
           leftSection={<FontAwesomeIcon icon={faPlus} />}
           disabled={total === undefined || atLimit}
         >
-          {t('common.button.create', {})}
+          {firstSubuser ? t('pages.server.subusers.button.createFirstSubuser', {}) : t('common.button.create', {})}
         </Button>
       </ConditionalTooltip>
       <SubuserPickerModal opened={opened} onClose={() => setOpened(false)} />

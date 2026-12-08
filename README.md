@@ -50,9 +50,7 @@ It checks `subusers.create` on the server, then runs a single query matching `se
 
 In both cases the server's owner, its current subusers and the caller are left out. The response is `{ users: [{ uuid, username, email, avatar }], scope: "all" | "shared" }`.
 
-**Frontend.** A props interceptor on the subusers page swaps the header **Create** button for one that opens this extension's modal. The modal is the panel's own Create Subuser form with the email box replaced by an autocomplete. It searches 250 ms after you stop typing, and it still submits through the panel's own `createSubuser` call.
-
-> When a server has **no subusers yet**, the page also shows its own empty-state button, which opens the panel's original form. Extensions can't change that button, so use the **Create** button at the top for the picker.
+**Frontend.** A props interceptor on the subusers page swaps the header **Create** button for one that opens this extension's modal. When the server has no subusers yet, the page shows a **Create Subuser** button in its empty state instead. A props interceptor on the panel's hookable `EmptyState` swaps that one too, only on the Subusers page, so every way in opens the picker. The modal is the panel's own Create Subuser form with the email box replaced by an autocomplete. It searches 250 ms after you stop typing, and it still submits through the panel's own `createSubuser` call.
 
 ---
 
@@ -75,7 +73,7 @@ Metadata.toml                          package name, display name, minimum panel
 backend/Cargo.toml                     Rust crate (dependencies come from the panel's workspace)
 backend/src/lib.rs                     registers the client server API route
 backend/src/users.rs                   the account search and who-can-see-whom rule
-frontend/src/index.tsx                 hooks the subusers page's Create button
+frontend/src/index.tsx                 hooks the subusers page's Create and empty-state buttons
 frontend/src/PickerCreateButton.tsx    the Create button (with the subuser limit check)
 frontend/src/SubuserPickerModal.tsx    the Create Subuser form with the search field
 ```
